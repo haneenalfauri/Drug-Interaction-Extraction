@@ -1,8 +1,8 @@
-# Pharma-InteractX
+# Drug-Interaction-Extraction
 
-**Extracting drug–drug interactions from biomedical text with fine-tuned transformer models.**
+**Finding drug–drug interactions in biomedical text with fine-tuned PubMedBERT, BERT and BioM-ELECTRA.**
 
-Pharma-InteractX reads sentences from drug labels and research abstracts, finds the drugs mentioned, and identifies which pairs interact and how. It fine-tunes three pre-trained language models (PubMedBERT, BERT-base and BioM-ELECTRA) on the DDI-2013 corpus, combines them in an ensemble, and uses the PharmKG knowledge graph to recover interactions the models miss.
+This project (Pharma-InteractX) reads sentences from drug labels and research abstracts, finds the drugs mentioned, and identifies which pairs interact and how. It fine-tunes three pre-trained language models (PubMedBERT, BERT-base and BioM-ELECTRA) on the DDI-2013 corpus, combines them in an ensemble, and uses the PharmKG knowledge graph to recover interactions the models miss.
 
 *Team project by Haneen Alfauri, Lisa Liao and Alice Wang, Washington University in St. Louis (2024).*
 
@@ -55,7 +55,7 @@ Following the joint sequence-labelling framework of [Luo et al. (2020)](https://
    - [BioM-ELECTRA-Large](https://huggingface.co/sultan/BioM-ELECTRA-Large-Discriminator) (biomedical)
 3. **Ensemble.** Majority vote of the three models' tags, token by token.
 4. **Relation extraction.** Interactions are read off the predicted tags with rules that pair head (`-1`) and tail (`-2`) entities.
-5. **Knowledge-graph recovery.** Entity pairs the models tagged but did not link are looked up in the PharmKG-8k knowledge graph (Zheng et al., 2020). Known interactions found there are added back.
+5. **Knowledge-graph recovery.** Entity pairs the models tagged but did not link are looked up in the PharmKG-8k knowledge graph (Zheng et al., 2021). Known interactions found there are added back.
 
 <p align="center">
   <img src="docs/figures/pubmedbert_training.png" alt="PubMedBERT training loss and validation F1" width="420">
@@ -110,7 +110,7 @@ Using PubMedBERT + KG:
 
 [`notebooks/pharma_interactx.ipynb`](notebooks/pharma_interactx.ipynb) contains the full pipeline: data preparation, fine-tuning and evaluation of each model, the ensemble, and the knowledge-graph step. It is written for Google Colab with a GPU runtime.
 
-1. Download the [DDI-2013 corpus](https://github.com/isegura/DDICorpus) (XML and brat annotations) and PharmKG-8k (Zheng et al., 2020), and put them in a Google Drive folder.
+1. Download the [DDI-2013 corpus](https://github.com/isegura/DDICorpus) (XML and brat annotations) and PharmKG-8k (Zheng et al., 2021), and put them in a Google Drive folder.
 2. Open the notebook in Colab (**Runtime → Change runtime type → T4 GPU**) and set the paths in the configuration cell.
 3. Run the data cells, then either train each model (several hours per model) or load saved checkpoints in the evaluation cells.
 
@@ -121,7 +121,7 @@ pip install -r requirements.txt
 ## Repository structure
 
 ```
-Pharma-InteractX/
+Drug-Interaction-Extraction/
 ├── notebooks/
 │   └── pharma_interactx.ipynb        # full pipeline (Colab)
 ├── docs/
@@ -138,11 +138,14 @@ Pharma-InteractX/
 
 ## References
 
-- Herrero-Zazo M. et al. (2013). The DDI corpus: an annotated corpus with pharmacological substances and drug–drug interactions. *J. Biomed. Inform.* 46(5):914–920.
-- Luo L. et al. (2020). A neural network-based joint learning approach for biomedical entity and relation extraction from biomedical literature. *J. Biomed. Inform.* 103:103384.
-- Gu Y. et al. (2021). Domain-specific language model pretraining for biomedical natural language processing. *ACM Trans. Comput. Healthcare* 3(1):1–23.
-- Alrowili S. & Shanker V. (2021). BioM-Transformers: building large biomedical language models with BERT, ALBERT and ELECTRA. *BioNLP Workshop*, 221–227.
-- Zheng S. et al. (2020). PharmKG: a dedicated knowledge graph benchmark for biomedical data mining. *Briefings in Bioinformatics*.
-- Weber L. et al. (2022). Chemical–protein relation extraction with ensembles of carefully tuned pretrained language models. *Database* 2022:baac098.
+- Herrero-Zazo M. et al. (2013). The DDI corpus: an annotated corpus with pharmacological substances and drug–drug interactions. *J. Biomed. Inform.* 46(5):914–920. https://doi.org/10.1016/j.jbi.2013.07.011
+- Devlin J., Chang M.-W., Lee K., Toutanova K. (2019). BERT: pre-training of deep bidirectional transformers for language understanding. *NAACL-HLT*, 4171–4186.
+- Luo L. et al. (2020). A neural network-based joint learning approach for biomedical entity and relation extraction from biomedical literature. *J. Biomed. Inform.* 103:103384. https://doi.org/10.1016/j.jbi.2020.103384
+- Gu Y. et al. (2021). Domain-specific language model pretraining for biomedical natural language processing. *ACM Transactions on Computing for Healthcare* 3(1):2. https://doi.org/10.1145/3458754
+- Alrowili S. & Shanker V. (2021). BioM-Transformers: building large biomedical language models with BERT, ALBERT and ELECTRA. *Proceedings of the 20th Workshop on Biomedical Language Processing (BioNLP)*, 221–227. https://doi.org/10.18653/v1/2021.bionlp-1.24
+- Zheng S. et al. (2021). PharmKG: a dedicated knowledge graph benchmark for biomedical data mining. *Briefings in Bioinformatics* 22(4):bbaa344. https://doi.org/10.1093/bib/bbaa344
+- Weber L. et al. (2022). Chemical–protein relation extraction with ensembles of carefully tuned pretrained language models. *Database* 2022:baac098. https://doi.org/10.1093/database/baac098
 
 The full reference list is in the [report](docs/Pharma-InteractX_report.pdf).
+
+**Data licenses.** The [DDI-2013 corpus](https://github.com/isegura/DDICorpus) is released under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) (attribution, non-commercial use only); please cite Herrero-Zazo et al. (2013) when using it. PharmKG is described in Zheng et al. (2021). Neither dataset is included in this repository.
