@@ -37,9 +37,18 @@ This project teaches language models to read a sentence such as *"Ascorbic acid 
 
 ## Method
 
+<p align="center">
+  <img src="docs/figures/pipeline.png" alt="Pipeline overview" width="820">
+</p>
+
 Following the joint sequence-labelling framework of [Luo et al. (2020)](https://doi.org/10.1016/j.jbi.2020.103384), entity recognition and relation extraction are solved together as one token-classification problem:
 
 1. **Tagging.** Every token gets a BIES tag that encodes the entity type and, if the entity takes part in an interaction, the interaction type and argument position. For example, `S-drug-EF-1` marks a single-token drug that is the first argument of an *effect* interaction.
+
+   <p align="center">
+     <img src="docs/figures/tagging_example.png" alt="Tagging example" width="820">
+   </p>
+
 2. **Fine-tuning.** Three pre-trained models are fine-tuned for token classification (30 epochs on a T4 GPU; the checkpoint with the lowest validation loss is kept):
    - [PubMedBERT](https://huggingface.co/microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext) (pre-trained on PubMed)
    - [BERT-base](https://huggingface.co/bert-base-uncased) (general English)
@@ -66,6 +75,12 @@ Test-set results from the [project report](docs/Pharma-InteractX_report.pdf).
 | BioM-ELECTRA + KG | 0.828 | 0.600 | 0.696 |
 | BERT-base + KG | 0.731 | 0.581 | 0.647 |
 | *Luo et al. (2020), BiLSTM-CRF* | *0.722* | *0.685* | *0.702* |
+
+<p align="center">
+  <img src="docs/figures/precision_recall.png" alt="Precision vs recall of each model" width="460">
+</p>
+
+The transformer models (blue) sit higher than the BiLSTM-CRF reference (grey): their predictions are more often correct, but they find fewer of the true interactions. Dotted lines show equal F1.
 
 **Entity recognition** (supporting task, micro-averaged)
 
