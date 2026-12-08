@@ -1,0 +1,12 @@
+# Corpus files, checkpoints and intermediate results stay in Google Drive
+data/
+checkpoints/
+*.bin
+*.pt
+*.pkl
+*.csv
+*.tsv
+
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
